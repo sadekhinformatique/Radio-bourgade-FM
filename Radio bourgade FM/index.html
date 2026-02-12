@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radio Bourgade FM - Live Stream</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gradient-to-br from-red-900 via-red-700 to-green-800 min-h-screen flex items-center justify-center p-4 font-['Inter'] overflow-hidden relative">
+
+    <!-- Background Animation -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-80 h-80 bg-yellow-500/20 rounded-full blur-3xl animate-pulse"></div>
+        <div class="absolute -bottom-40 -left-40 w-80 h-80 bg-green-500/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
+    </div>
+
+    <!-- Main Player Card -->
+    <div class="relative w-full max-w-md bg-white/10 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/20 overflow-hidden transform transition-all duration-500 hover:scale-[1.02]">
+        
+        <!-- Header / Logo Section -->
+        <div class="relative h-48 bg-gradient-to-b from-white/5 to-transparent flex items-center justify-center p-6">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+            <div class="relative z-10 transform transition-transform duration-700 hover:scale-110">
+                <img src="https://cdn.onlineradiobox.com/img/l/4/152174.v1.png" 
+                     alt="Radio Burkina FM Logo" 
+                     class="w-32 h-32 object-contain drop-shadow-2xl rounded-full border-4 border-white/20 shadow-lg"
+                     id="station-logo">
+            </div>
+            <!-- Live Badge -->
+            <div class="absolute top-4 right-4 flex items-center gap-2 bg-red-500/90 backdrop-blur-sm px-3 py-1 rounded-full border border-red-400/50 shadow-lg animate-pulse">
+                <span class="w-2 h-2 bg-white rounded-full animate-ping"></span>
+                <span class="text-white text-xs font-bold tracking-wider">LIVE</span>
+            </div>
+        </div>
+
+        <!-- Station Info -->
+        <div class="text-center px-6 pb-4">
+            <h1 class="text-2xl font-bold text-white mb-1 drop-shadow-lg">Radio Bourgade FM</h1>
+            <p class="text-yellow-300 text-sm font-medium tracking-wide uppercase">La radio du peuple</p>
+        </div>
+
+        <!-- Visualizer Canvas -->
+        <div class="relative h-24 w-full bg-gradient-to-b from-transparent to-black/20">
+            <canvas id="visualizer" class="w-full h-full"></canvas>
+        </div>
+
+        <!-- Controls Section -->
+        <div class="p-6 space-y-6 bg-gradient-to-b from-transparent to-black/30">
+            
+            <!-- Main Play Button -->
+            <div class="flex justify-center">
+                <button id="play-btn" class="group relative w-20 h-20 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-full shadow-xl flex items-center justify-center transform transition-all duration-300 hover:scale-110 hover:shadow-2xl hover:shadow-yellow-500/30 active:scale-95 focus:outline-none focus:ring-4 focus:ring-yellow-400/50">
+                    <i data-lucide="play" class="w-8 h-8 text-red-900 fill-current ml-1" id="play-icon"></i>
+                    <div class="absolute inset-0 rounded-full bg-white/20 scale-0 group-hover:scale-100 transition-transform duration-300"></div>
+                </button>
+            </div>
+
+            <!-- Volume Control -->
+            <div class="space-y-2">
+                <div class="flex items-center justify-between text-white/80 text-sm">
+                    <button id="mute-btn" class="hover:text-yellow-300 transition-colors focus:outline-none">
+                        <i data-lucide="volume-2" class="w-5 h-5" id="volume-icon"></i>
+                    </button>
+                    <span class="text-xs font-medium" id="volume-text">100%</span>
+                </div>
+                <div class="relative h-2 bg-black/30 rounded-full overflow-hidden">
+                    <input type="range" id="volume-slider" min="0" max="100" value="100" 
+                           class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+                    <div class="absolute inset-y-0 left-0 bg-gradient-to-r from-yellow-400 to-yellow-500 rounded-full transition-all duration-150" 
+                         id="volume-bar" style="width: 100%"></div>
+                </div>
+            </div>
+
+            <!-- Status & Info -->
+            <div class="flex items-center justify-between pt-2 border-t border-white/10">
+                <div class="flex items-center gap-2 text-white/60 text-xs">
+                    <div class="w-2 h-2 rounded-full bg-green-500" id="status-dot"></div>
+                    <span id="status-text">Prêt à diffuser</span>
+                </div>
+                <div class="text-white/40 text-xs font-mono">128 kbps MP3</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Audio Element -->
+    <audio id="audio-player" preload="none" crossorigin="anonymous">
+        <source src="https://radioburkinafm.ice.infomaniak.ch/radioburkinafm-128.mp3" type="audio/mpeg">
+        Votre navigateur ne supporte pas la lecture audio.
+    </audio>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
